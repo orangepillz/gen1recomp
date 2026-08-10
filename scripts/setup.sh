@@ -68,8 +68,8 @@ cd "$ROOT"
 "$VENV/bin/python3" tools/build_data.py --rom "$ROM" --version "$ROM_VERSION" --clean
 
 find_love() {
-  [ -x "$ROOT/runtime/love.app/Contents/MacOS/love" ] \
-    && { echo "$ROOT/runtime/love.app/Contents/MacOS/love"; return; }
+  [ -x "$ROOT/.bazinga/love-macos/love.app/Contents/MacOS/love" ] \
+    && { echo "$ROOT/.bazinga/love-macos/love.app/Contents/MacOS/love"; return; }
   command -v love >/dev/null 2>&1 && { echo "love"; return; }
   for app in "/Applications/love.app" "$HOME/Applications/love.app"; do
     if [ -x "$app/Contents/MacOS/love" ]; then

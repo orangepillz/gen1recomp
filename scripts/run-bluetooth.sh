@@ -4,7 +4,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-HELPER="$ROOT/runtime/procon2-mac/.build/release/procon2"
+HELPER_PACKAGE="$ROOT/tools/procon2-mac"
+HELPER="$HELPER_PACKAGE/.build/release/procon2"
 
 if [ ! -x "$HELPER" ]; then
   command -v swift >/dev/null 2>&1 || {
@@ -12,7 +13,7 @@ if [ ! -x "$HELPER" ]; then
     exit 1
   }
   printf 'Building the Switch 2 Bluetooth helper...\n'
-  swift build -c release --package-path "$ROOT/runtime/procon2-mac"
+  swift build -c release --package-path "$HELPER_PACKAGE"
 fi
 
 "$HELPER" game &

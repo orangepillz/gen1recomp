@@ -19,8 +19,8 @@ fail() { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
   || fail "generated data missing,  run scripts/setup.sh first"
 
 find_love() {
-  [ -x "$ROOT/runtime/love.app/Contents/MacOS/love" ] \
-    && { echo "$ROOT/runtime/love.app/Contents/MacOS/love"; return; }
+  [ -x "$ROOT/.bazinga/love-macos/love.app/Contents/MacOS/love" ] \
+    && { echo "$ROOT/.bazinga/love-macos/love.app/Contents/MacOS/love"; return; }
   command -v love >/dev/null 2>&1 && { echo "love"; return; }
   for app in "/Applications/love.app" "$HOME/Applications/love.app"; do
     if [ -x "$app/Contents/MacOS/love" ]; then
@@ -38,7 +38,7 @@ LOVE_BIN="$(find_love)" \
 # its initialization handshake.  The project-local helper is optional: when
 # installed, wake the controller before SDL opens it.  Failure is harmless
 # when the controller is unplugged or already awake.
-SWITCH2_HELPER="$ROOT/runtime/procon2-mac/.build/release/procon2"
+SWITCH2_HELPER="$ROOT/tools/procon2-mac/.build/release/procon2"
 if [ -x "$SWITCH2_HELPER" ]; then
   "$SWITCH2_HELPER" enable >/dev/null 2>&1 || true
 fi
