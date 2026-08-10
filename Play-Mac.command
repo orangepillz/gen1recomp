@@ -27,6 +27,7 @@ ask() { # ask "question" -> yes by default
 printf '\n  \033[1mPokémon Red - LÖVE2D port\033[0m\n\n'
 
 have_love() {
+  [ -x ".bazinga/love-macos/love.app/Contents/MacOS/love" ] && return 0
   command -v love >/dev/null 2>&1 && return 0
   [ -x "/Applications/love.app/Contents/MacOS/love" ] && return 0
   [ -x "$HOME/Applications/love.app/Contents/MacOS/love" ] && return 0

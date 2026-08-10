@@ -1,0 +1,5 @@
+.build/
+VirtualPad/build/
+VirtualPad/VirtualPad.xcodeproj/
+.DS_Store
+*.log
