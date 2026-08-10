@@ -56,6 +56,8 @@ function Game:load()
   self.input = Input
   Input:init()
 
+  self.bluetoothGamepad = require("src.core.BluetoothGamepad").new(self)
+
   self.touchControls = TouchControls
   TouchControls:init()
 
@@ -242,6 +244,7 @@ function Game:logicSpeed()
 end
 
 function Game:update(dt)
+  if self.bluetoothGamepad then self.bluetoothGamepad:update() end
   -- Fast-forward scales only the logic clock (see src/core/GameSpeed.lua).
   -- Give the accumulator room for one full frame at the current speed,
   -- or the anti-spiral clamp quietly caps every level above ~15X.

@@ -55,11 +55,21 @@ say "installing Pillow"
 "$VENV/bin/python3" -m pip install --quiet --upgrade pip
 "$VENV/bin/python3" -m pip install --quiet pillow
 
+ROM_SHA1="$("$VENV/bin/python3" -c 'import hashlib, sys; print(hashlib.sha1(open(sys.argv[1], "rb").read()).hexdigest())' "$ROM")"
+case "$ROM_SHA1" in
+  ea9bcae617fdf159b045185467ae58b2e4a48b9a) ROM_VERSION="red" ;;
+  d7037c83e1ae5b39bde3c30787637ba1d4c48ce2) ROM_VERSION="blue" ;;
+  cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1) ROM_VERSION="yellow" ;;
+  *) fail "unsupported ROM SHA-1 $ROM_SHA1" ;;
+esac
+
 say "decoding game data from $(basename "$ROM")"
 cd "$ROOT"
-"$VENV/bin/python3" tools/build_data.py --rom "$ROM" --clean
+"$VENV/bin/python3" tools/build_data.py --rom "$ROM" --version "$ROM_VERSION" --clean
 
 find_love() {
+  [ -x "$ROOT/runtime/love.app/Contents/MacOS/love" ] \
+    && { echo "$ROOT/runtime/love.app/Contents/MacOS/love"; return; }
   command -v love >/dev/null 2>&1 && { echo "love"; return; }
   for app in "/Applications/love.app" "$HOME/Applications/love.app"; do
     if [ -x "$app/Contents/MacOS/love" ]; then
